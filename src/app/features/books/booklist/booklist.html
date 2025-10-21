@@ -1,0 +1,65 @@
+<div class="container mt-3">
+
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Books</h2>
+
+    <div>
+     
+      <span *ngIf="authService.isLoggedIn()" class="me-3">
+        Welcome, {{ authService.getUsername() }}
+      </span>
+
+  
+      <button *ngIf="!authService.isLoggedIn()" class="btn btn-primary me-2" (click)="login()">Login</button>
+      <button *ngIf="authService.isLoggedIn()" class="btn btn-secondary me-2" (click)="logout()">Logout</button>
+
+    
+      <button *ngIf="authService.isLoggedIn()" class="btn btn-info">
+        My Reservations
+      </button>
+    </div>
+  </div>
+
+  <button *ngIf="authService.getUserRole() === 'Admin'"
+          (click)="addBook()"
+          class="btn btn-primary mb-3">
+    Add Book
+  </button>
+
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Total Copies</th>
+        <th>Available Copies</th>
+        <th *ngIf="authService.isLoggedIn()">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let book of books">
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.totalCopies }}</td>
+        <td>{{ book.availableCopies }}</td>
+
+        <td *ngIf="authService.isLoggedIn()">
+     
+          <ng-container *ngIf="authService.getUserRole() === 'Admin'; else userButtons">
+            <button class="btn btn-sm btn-warning me-2" (click)="editBook(book.id)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteBook(book.id)">Delete</button>
+          </ng-container>
+
+          <ng-template #userButtons>
+            <button class="btn btn-sm btn-success me-2" (click)="borrowBook(book.id)">Borrow</button>
+            <button class="btn btn-sm btn-secondary" (click)="returnBook(book.id)">Return</button>
+          </ng-template>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

@@ -1,0 +1,29 @@
+<div class="container mt-4">
+  <h2>Edit Book</h2>
+
+  <form [formGroup]="editForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label>Title</label>
+      <input type="text" class="form-control" formControlName="title" />
+    </div>
+
+    <div class="mb-3">
+      <label>Author</label>
+      <input type="text" class="form-control" formControlName="author" />
+    </div>
+
+    <div class="mb-3">
+      <label>Total Copies</label>
+      <input type="number" class="form-control" formControlName="totalCopies" />
+    </div>
+
+    <div class="mb-3">
+      <label>Available Copies</label>
+      <input type="number" class="form-control" formControlName="availableCopies" />
+    </div>
+
+    <button class="btn btn-success" type="submit" [disabled]="editForm.invalid">
+      Update Book
+    </button>
+  </form>
+</div>

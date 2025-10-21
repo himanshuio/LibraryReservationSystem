@@ -1,0 +1,15 @@
+<div class="container mt-3">
+  <h2>Add Book</h2>
+  <form (ngSubmit)="addBook()">
+    <div class="mb-2">
+      <input class="form-control" type="text" placeholder="Title" [(ngModel)]="title" name="title" required>
+    </div>
+    <div class="mb-2">
+      <input class="form-control" type="text" placeholder="Author" [(ngModel)]="author" name="author" required>
+    </div>
+    <div class="mb-2">
+      <input class="form-control" type="number" placeholder="Total Copies" [(ngModel)]="totalCopies" name="totalCopies" required>
+    </div>
+    <button class="btn btn-success" type="submit">Add</button>
+  </form>
+</div>
